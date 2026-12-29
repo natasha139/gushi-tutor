@@ -1,0 +1,502 @@
+{
+ "voice": "zh-CN-YunjianNeural",
+ "rate": "-10%",
+ "poems": {
+  "48": {
+   "title": "观书有感",
+   "author": "朱熹",
+   "audio": "/chant/48.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.703
+    },
+    {
+     "start": 1.703,
+     "end": 3.911
+    },
+    {
+     "start": 3.911,
+     "end": 6.403
+    },
+    {
+     "start": 6.403,
+     "end": 8.764
+    }
+   ],
+   "exact": true
+  },
+  "89": {
+   "title": "六月二十七日望湖楼醉书",
+   "author": "苏轼",
+   "audio": "/chant/89.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.619
+    },
+    {
+     "start": 1.619,
+     "end": 3.578
+    },
+    {
+     "start": 3.578,
+     "end": 5.611
+    },
+    {
+     "start": 5.611,
+     "end": 7.611
+    }
+   ],
+   "exact": true
+  },
+  "90": {
+   "title": "饮湖上初晴后雨",
+   "author": "苏轼",
+   "audio": "/chant/90.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.758
+    },
+    {
+     "start": 1.758,
+     "end": 3.758
+    },
+    {
+     "start": 3.758,
+     "end": 6.042
+    },
+    {
+     "start": 6.042,
+     "end": 8.097
+    }
+   ],
+   "exact": true
+  },
+  "92": {
+   "title": "题西林壁",
+   "author": "苏轼",
+   "audio": "/chant/92.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.8
+    },
+    {
+     "start": 1.8,
+     "end": 3.689
+    },
+    {
+     "start": 3.689,
+     "end": 5.792
+    },
+    {
+     "start": 5.792,
+     "end": 7.847
+    }
+   ],
+   "exact": true
+  },
+  "93": {
+   "title": "夏日绝句",
+   "author": "李清照",
+   "audio": "/chant/93.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.3
+    },
+    {
+     "start": 1.3,
+     "end": 3.064
+    },
+    {
+     "start": 3.064,
+     "end": 4.889
+    },
+    {
+     "start": 4.889,
+     "end": 6.347
+    }
+   ],
+   "exact": true
+  },
+  "94": {
+   "title": "示儿",
+   "author": "陆游",
+   "audio": "/chant/94.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.744
+    },
+    {
+     "start": 1.744,
+     "end": 3.911
+    },
+    {
+     "start": 3.911,
+     "end": 6.181
+    },
+    {
+     "start": 6.181,
+     "end": 8.403
+    }
+   ],
+   "exact": true
+  },
+  "95": {
+   "title": "秋夜将晓出篱门迎凉有感",
+   "author": "陆游",
+   "audio": "/chant/95.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.758
+    },
+    {
+     "start": 1.758,
+     "end": 3.786
+    },
+    {
+     "start": 3.786,
+     "end": 6.042
+    },
+    {
+     "start": 6.042,
+     "end": 8.097
+    }
+   ],
+   "exact": true
+  },
+  "96": {
+   "title": "四时田园杂兴 其一",
+   "author": "范成大",
+   "audio": "/chant/96.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.703
+    },
+    {
+     "start": 1.703,
+     "end": 3.633
+    },
+    {
+     "start": 3.633,
+     "end": 5.972
+    },
+    {
+     "start": 5.972,
+     "end": 8.167
+    }
+   ],
+   "exact": true
+  },
+  "97": {
+   "title": "四时田园杂兴 其二",
+   "author": "范成大",
+   "audio": "/chant/97.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.856
+    },
+    {
+     "start": 1.856,
+     "end": 4.078
+    },
+    {
+     "start": 4.078,
+     "end": 6.236
+    },
+    {
+     "start": 6.236,
+     "end": 8.264
+    }
+   ],
+   "exact": true
+  },
+  "99": {
+   "title": "晓出净慈寺送林子方",
+   "author": "杨万里",
+   "audio": "/chant/99.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.592
+    },
+    {
+     "start": 1.592,
+     "end": 3.439
+    },
+    {
+     "start": 3.439,
+     "end": 5.736
+    },
+    {
+     "start": 5.736,
+     "end": 7.861
+    }
+   ],
+   "exact": true
+  },
+  "100": {
+   "title": "春日",
+   "author": "朱熹",
+   "audio": "/chant/100.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.772
+    },
+    {
+     "start": 1.772,
+     "end": 3.828
+    },
+    {
+     "start": 3.828,
+     "end": 6.028
+    },
+    {
+     "start": 6.028,
+     "end": 8.25
+    }
+   ],
+   "exact": true
+  },
+  "101": {
+   "title": "题临安邸",
+   "author": "林升",
+   "audio": "/chant/101.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 2.036
+    },
+    {
+     "start": 2.036,
+     "end": 4.078
+    },
+    {
+     "start": 4.078,
+     "end": 6.264
+    },
+    {
+     "start": 6.264,
+     "end": 8.333
+    }
+   ],
+   "exact": true
+  },
+  "102": {
+   "title": "游园不值",
+   "author": "叶绍翁",
+   "audio": "/chant/102.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.633
+    },
+    {
+     "start": 1.633,
+     "end": 3.675
+    },
+    {
+     "start": 3.675,
+     "end": 5.792
+    },
+    {
+     "start": 5.792,
+     "end": 7.972
+    }
+   ],
+   "exact": true
+  },
+  "103": {
+   "title": "乡村四月",
+   "author": "翁卷",
+   "audio": "/chant/103.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.744
+    },
+    {
+     "start": 1.744,
+     "end": 3.592
+    },
+    {
+     "start": 3.592,
+     "end": 5.861
+    },
+    {
+     "start": 5.861,
+     "end": 8.125
+    }
+   ],
+   "exact": true
+  },
+  "104": {
+   "title": "村居",
+   "author": "高鼎",
+   "audio": "/chant/104.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.758
+    },
+    {
+     "start": 1.758,
+     "end": 3.619
+    },
+    {
+     "start": 3.619,
+     "end": 5.917
+    },
+    {
+     "start": 5.917,
+     "end": 8.083
+    }
+   ],
+   "exact": true
+  },
+  "105": {
+   "title": "墨梅",
+   "author": "王冕",
+   "audio": "/chant/105.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.606
+    },
+    {
+     "start": 1.606,
+     "end": 3.481
+    },
+    {
+     "start": 3.481,
+     "end": 5.528
+    },
+    {
+     "start": 5.528,
+     "end": 7.556
+    }
+   ],
+   "exact": true
+  },
+  "109": {
+   "title": "己亥杂诗",
+   "author": "龚自珍",
+   "audio": "/chant/109.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.689
+    },
+    {
+     "start": 1.689,
+     "end": 3.703
+    },
+    {
+     "start": 3.703,
+     "end": 5.917
+    },
+    {
+     "start": 5.917,
+     "end": 7.694
+    }
+   ],
+   "exact": true
+  },
+  "120": {
+   "title": "惠崇春江晚景",
+   "author": "苏轼",
+   "audio": "/chant/120.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.856
+    },
+    {
+     "start": 1.856,
+     "end": 3.925
+    },
+    {
+     "start": 3.925,
+     "end": 6.056
+    },
+    {
+     "start": 6.056,
+     "end": 7.986
+    }
+   ],
+   "exact": true
+  },
+  "126": {
+   "title": "三衢道中",
+   "author": "曾几",
+   "audio": "/chant/126.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.717
+    },
+    {
+     "start": 1.717,
+     "end": 4.05
+    },
+    {
+     "start": 4.05,
+     "end": 5.986
+    },
+    {
+     "start": 5.986,
+     "end": 7.986
+    }
+   ],
+   "exact": true
+  },
+  "130": {
+   "title": "菩萨蛮·书江西造口壁",
+   "author": "辛弃疾",
+   "audio": "/chant/130.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.661
+    },
+    {
+     "start": 1.661,
+     "end": 3.494
+    },
+    {
+     "start": 3.494,
+     "end": 5.347
+    },
+    {
+     "start": 5.347,
+     "end": 6.931
+    },
+    {
+     "start": 6.931,
+     "end": 8.611
+    },
+    {
+     "start": 8.611,
+     "end": 10.153
+    },
+    {
+     "start": 10.153,
+     "end": 12.028
+    },
+    {
+     "start": 12.028,
+     "end": 13.625
+    }
+   ],
+   "exact": true
+  }
+ }
+}

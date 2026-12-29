@@ -4,8 +4,8 @@ import { Poem } from "../types";
 import { API_BASE } from "../apiConfig";
 import { currentWeek, shiftWeek } from "../week";
 
-interface Props { poems: Poem[]; onLearn: (id: number) => void; onAdd: () => void; }
-export default function WeeklyPlan({ poems, onLearn, onAdd }: Props) {
+interface Props { poems: Poem[]; onLearn: (id: number) => void; onChant?: (id: number) => void; onAdd: () => void; }
+export default function WeeklyPlan({ poems, onLearn, onChant, onAdd }: Props) {
   const [week, setWeek] = useState(currentWeek);
   const [ids, setIds] = useState<number[]>([]);
   const [draft, setDraft] = useState<number[]>([]);
@@ -89,7 +89,10 @@ export default function WeeklyPlan({ poems, onLearn, onAdd }: Props) {
         <p className="text-sm font-semibold text-[#5A5A40] mb-3" role="status">已背会 {completed} / {selected.length} 首{completed === selected.length && " · 本周计划已完成！"}</p>
         <div className="space-y-2">{selected.map(poem => <div key={poem.id} className="flex items-center justify-between gap-3 bg-white rounded-xl border border-[#E5E5DF] p-4">
           <div className="min-w-0"><h3 className="font-serif font-bold text-lg break-words">{poem.title}</h3><p className="text-sm text-stone-500 mt-1">{poem.author} · {poem.mastered ? "已背会" : "待背诵"}</p></div>
-          <button className={`${button} shrink-0 text-[#5A5A40] flex items-center gap-2`} onClick={() => onLearn(poem.id!)}>{poem.mastered ? <CheckCircle size={17}/> : <BookOpen size={17}/>} {poem.mastered ? "再巩固" : "去背诗"}</button>
+          <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
+            {onChant && <button className={`${button} text-[#5A5A40]`} onClick={() => onChant(poem.id!)}>🥁 喊麦</button>}
+            <button className={`${button} text-[#5A5A40] flex items-center gap-2`} onClick={() => onLearn(poem.id!)}>{poem.mastered ? <CheckCircle size={17}/> : <BookOpen size={17}/>} {poem.mastered ? "再巩固" : "去背诗"}</button>
+          </div>
         </div>)}</div>
       </> : <p className="text-sm text-stone-500 py-3">这一周还没有安排古诗。点击“设置计划”，选入老师布置的诗吧。</p>}
     </div>}

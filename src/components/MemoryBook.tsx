@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { API_BASE } from "../apiConfig";
 import LiteratureLibrary, { LibraryEntry } from "./LiteratureLibrary";
+import { PLAN_IDS } from "../chant/stars";
 import { Poem } from "../types";
 type Item = {
   id: string;
@@ -20,7 +21,7 @@ const date = (n: number) =>
     hour: "2-digit",
     minute: "2-digit",
   });
-export default function MemoryBook({ poems }: { poems: Poem[] }) {
+export default function MemoryBook({ poems, onChant }: { poems: Poem[]; onChant?: () => void }) {
   const [items, setItems] = useState<Item[]>([]),
     [busy, setBusy] = useState(false),
     [loading, setLoading] = useState(true);
@@ -149,6 +150,17 @@ export default function MemoryBook({ poems }: { poems: Poem[] }) {
           选篇背诵 →
         </button>
       </div>
+      {onChant && (
+        <div className="library-entry chant-entry">
+          <div>
+            <strong>🥁 喊麦背诵</strong>
+            <p>
+              跟着鼓点大声读，再把字挖掉喊出来 · 背诵计划里的 {PLAN_IDS.filter((id) => poems.some((p) => p.id === id)).length} 首先行。
+            </p>
+          </div>
+          <button onClick={onChant}>去喊麦 →</button>
+        </div>
+      )}
       <div className="memory-summary">
         <div>
           <strong>{fresh.length}</strong>

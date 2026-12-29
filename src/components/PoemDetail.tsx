@@ -8,6 +8,7 @@ interface PoemDetailProps {
   onBack: () => void;
   onMarkMastered: (id: number) => void;
   onPoemUpdated: () => void;
+  onChant?: (id: number) => void;
 }
 
 export default function PoemDetail({
@@ -15,6 +16,7 @@ export default function PoemDetail({
   onBack,
   onMarkMastered,
   onPoemUpdated,
+  onChant,
 }: PoemDetailProps) {
   const [activeTab, setActiveTab] = useState<"tab1" | "tab2" | "tab3" | "tab4">("tab1");
   const [challengeStage, setChallengeStage] = useState<number>(0); // 0=正常, 1=遮前2字, 2=遮后半句, 3=仅首字, 4=全遮
@@ -199,7 +201,16 @@ export default function PoemDetail({
             </h2>
           </div>
         </div>
-
+        {onChant && poem.id != null && (
+          <button
+            type="button"
+            id="btn-detail-chant"
+            onClick={() => onChant(poem.id!)}
+            className="self-start sm:self-auto px-4 py-2 rounded-full bg-[#B8551B] hover:bg-[#9c4614] text-white text-sm font-bold shadow-sm transition-colors"
+          >
+            🥁 喊麦背诵
+          </button>
+        )}
 
       </div>
 
@@ -501,6 +512,15 @@ export default function PoemDetail({
               <p className="text-stone-500 text-xs">
                 通过科学的逐级遮挡遮蔽，一步步在脑海里背诵，记得更牢固哦！
               </p>
+              {onChant && poem.id != null && (
+                <button
+                  type="button"
+                  onClick={() => onChant(poem.id!)}
+                  className="mt-2 px-4 py-2 rounded-full bg-[#B8551B] hover:bg-[#9c4614] text-white text-sm font-bold shadow-sm transition-colors"
+                >
+                  🥁 读不熟？跟着鼓点喊一遍
+                </button>
+              )}
             </div>
 
             {/* Stages Grid selectors */}

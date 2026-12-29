@@ -3,6 +3,7 @@ import { Poem } from "./types";
 import PoemList from "./components/PoemList";
 import MemoryBook from "./components/MemoryBook";
 import WeeklyPlan from "./components/WeeklyPlan";
+import ChantGame from "./components/ChantGame";
 import { BookOpen, Award, Search, HelpCircle, FileText, Sparkles } from "lucide-react";
 import { API_BASE } from "./apiConfig";
 
@@ -15,8 +16,8 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Router view state: "list" | "add" | { name: "edit", id: number } | { name: "learn", id: number }
-  const [view, setView] = useState<{ name: "list" | "add" | "edit" | "learn"; id?: number }>({ name: "list" });
+  // Router view state: "list" | "add" | { name: "edit", id } | { name: "learn", id } | { name: "chant", id? }
+  const [view, setView] = useState<{ name: "list" | "add" | "edit" | "learn" | "chant"; id?: number }>({ name: "list" });
   
   // Search query filter
   const [searchQuery, setSearchQuery] = useState("");
@@ -205,7 +206,10 @@ export default function App() {
           </div>
         )}
 
-        {view.name === "list" && <MemoryBook poems={poems} />}
+        {view.name === "chant" && (
+          <ChantGame poems={poems} initialPoemId={view.id ?? null} onExit={() => setView({ name: "list" })} />
+        )}
+        {view.name === "list" && <MemoryBook poems={poems} onChant={() => setView({ name: "chant" })} />}
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20 space-y-3">
             <div className="text-5xl animate-bounce">📖</div>
@@ -241,7 +245,7 @@ export default function App() {
               </button>
             </div>
           )}</div>
-              <WeeklyPlan poems={poems} onLearn={(id) => setView({ name: "learn", id })} onAdd={() => setView({ name: "add" })} />
+              <WeeklyPlan poems={poems} onLearn={(id) => setView({ name: "learn", id })} onChant={(id) => setView({ name: "chant", id })} onAdd={() => setView({ name: "add" })} />
               <PoemList
                 poems={filteredPoems}
                 onSelectPoem={(id) => setView({ name: "learn", id })}
@@ -281,6 +285,7 @@ export default function App() {
                   onBack={() => setView({ name: "list" })}
                   onMarkMastered={handleMarkMastered}
                   onPoemUpdated={() => fetchPoems(false)}
+                  onChant={(id) => setView({ name: "chant", id })}
                 />
               </Suspense>
             )}
