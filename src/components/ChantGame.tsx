@@ -10,6 +10,7 @@ import {
   suggestedLevel,
 } from "../chant/text";
 import { DrumBeat, ensureAudio, sfx } from "../chant/beat";
+import { API_BASE } from "../apiConfig";
 import {
   ChantSettings,
   PLAN_IDS,
@@ -24,9 +25,17 @@ import {
 
 interface ChantGameProps {
   poems: Poem[];
-  initialPoemId?: number | null;
+  /** 要直接打开的喊麦内容："p48"（古诗库）或 "m-<背诵本条目id>" */
+  initialKey?: string | null;
   onExit: () => void;
 }
+
+type MemItem = { id: string; kind: string; title: string; answer: string };
+
+const KIND_LABEL: Record<string, string> = { word: "生词", idiom: "成语", poem: "古诗", prose: "小古文·课文" };
+
+/** 能拿来喊麦的一段内容：古诗库里的一首诗，或背诵本里的一条（生词、成语、古诗、小古文/课文） */
+type ChantText = { key: string; title: string; by: string; text: string; audioKey: string };
 
 type Phase = "idle" | "playing" | "done";
 
@@ -48,10 +57,11 @@ function resultText(level: ChantLevel, stars: number, hits: number, total: numbe
   return `喊对 ${hits} / ${total} 个空，多喊两遍就熟了。`;
 }
 
-export default function ChantGame({ poems, initialPoemId, onExit }: ChantGameProps) {
+export default function ChantGame({ poems, initialKey, onExit }: ChantGameProps) {
   const [stars, setStars] = useState<StarMap>(() => loadStars());
-  const [poemId, setPoemId] = useState<number | null>(initialPoemId ?? null);
-  const [level, setLevel] = useState<ChantLevel>(() => suggestedLevel(loadStars()[String(initialPoemId)]));
+  const [selKey, setSelKey] = useState<string | null>(initialKey ?? null);
+  const [level, setLevel] = useState<ChantLevel>(() => suggestedLevel(loadStars()[String(initialKey ?? "")]));
+  const [memItems, setMemItems] = useState<MemItem[]>([]);
   const [settings, setSettings] = useState<ChantSettings>(() => loadSettings());
   const [manifest, setManifest] = useState<ChantManifest | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -62,11 +72,50 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
   const [stats, setStats] = useState({ score: 0, combo: 0, maxCombo: 0, hits: 0 });
   const [result, setResult] = useState<{ stars: number; hits: number; total: number } | null>(null);
 
-  const poem = useMemo(() => poems.find((p) => p.id === poemId), [poems, poemId]);
-  const audioPoem: ChantAudioPoem | null = poem && manifest ? manifest.poems[String(poem.id)] ?? null : null;
+  // 背诵本的条目（生词、成语、古诗、小古文/课文）：只读，不改动复习进度
+  useEffect(() => {
+    let alive = true;
+    fetch(`${API_BASE}/api/memory-items`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => {
+        if (!alive || !Array.isArray(d)) return;
+        setMemItems(
+          d
+            .filter((it) => it && typeof it.answer === "string" && it.answer.trim())
+            .map((it) => ({ id: String(it.id), kind: String(it.kind), title: String(it.title), answer: it.answer })),
+        );
+      })
+      .catch(() => {
+        /* 背诵本读不到时，喊麦的古诗部分照常可用 */
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const texts: ChantText[] = useMemo(() => {
+    const out: ChantText[] = [];
+    poems.forEach((p) => {
+      if (p.id != null)
+        out.push({ key: `p${p.id}`, title: p.title, by: p.author, text: p.raw_text || "", audioKey: String(p.id) });
+    });
+    memItems.forEach((it) => {
+      out.push({
+        key: `m-${it.id}`,
+        title: it.title,
+        by: KIND_LABEL[it.kind] ?? it.kind,
+        text: it.answer,
+        audioKey: `item-${it.id}`,
+      });
+    });
+    return out;
+  }, [poems, memItems]);
+  const textByKey = useMemo(() => new Map(texts.map((t) => [t.key, t])), [texts]);
+  const item = selKey ? textByKey.get(selKey) ?? null : null;
+  const audioPoem: ChantAudioPoem | null = item && manifest ? manifest.poems[item.audioKey] ?? null : null;
   const lines: ChantLine[] = useMemo(
-    () => (poem ? buildChantLines(poem.raw_text, String(poem.id ?? poem.title), level) : []),
-    [poem, level],
+    () => (item && item.text.trim() ? buildChantLines(item.text, item.key, level) : []),
+    [item, level],
   );
   const totalBlanks = useMemo(() => countBlanks(lines), [lines]);
 
@@ -81,7 +130,7 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
   const linesRef = useRef<ChantLine[]>(lines);
   const totalBlanksRef = useRef(totalBlanks);
   const levelRef = useRef<ChantLevel>(level);
-  const poemIdRef = useRef<number | null>(poemId);
+  const selKeyRef = useRef<string | null>(selKey);
   const settingsRef = useRef(settings);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioPoemRef = useRef<ChantAudioPoem | null>(audioPoem);
@@ -89,7 +138,7 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
   linesRef.current = lines;
   totalBlanksRef.current = totalBlanks;
   levelRef.current = level;
-  poemIdRef.current = poemId;
+  selKeyRef.current = selKey;
   settingsRef.current = settings;
 
   function clearTimers() {
@@ -161,7 +210,7 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 拉取范读清单（云健朗读的 20 首计划诗，含每句起止时间）
+  // 拉取范读清单（云健朗读的全部古诗 + 背诵本条目，含每句起止时间）
   useEffect(() => {
     let alive = true;
     fetch(CHANT_MANIFEST_URL)
@@ -292,8 +341,8 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
     const total = totalBlanksRef.current;
     const lv = levelRef.current;
     const earned = starsFor(lv, s.hits, total);
-    const pid = poemIdRef.current;
-    if (pid != null) setStars(recordStars(pid, lv, earned));
+    const k = selKeyRef.current;
+    if (k) setStars(recordStars(k, lv, earned));
     setResult({ stars: earned, hits: s.hits, total });
     sfx("win");
   }
@@ -356,11 +405,10 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
     scheduleLine(li + 1, token);
   }
 
-  function openPoem(p: Poem) {
-    if (p.id == null) return;
+  function openText(key: string) {
     stopAll();
-    setPoemId(p.id);
-    setLevel(suggestedLevel(stars[String(p.id)]));
+    setSelKey(key);
+    setLevel(suggestedLevel(loadStars()[key]));
   }
 
   function chooseLevel(l: ChantLevel) {
@@ -371,7 +419,7 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
 
   function backToPick() {
     stopAll();
-    setPoemId(null);
+    setSelKey(null);
   }
 
   function updateSettings(patch: Partial<ChantSettings>) {
@@ -390,7 +438,7 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
   const keyRef = useRef({ startGame, resetBoard, revealCurrentLine, skipLine });
   keyRef.current = { startGame, resetBoard, revealCurrentLine, skipLine };
   useEffect(() => {
-    if (poemId == null) return;
+    if (selKey == null) return;
     function onKey(e: KeyboardEvent) {
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
@@ -409,24 +457,27 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [poemId]);
+  }, [selKey]);
 
-  const byId = new Map<number, Poem>();
-  poems.forEach((p) => {
-    if (p.id != null) byId.set(p.id, p);
-  });
+  // 长文（小古文、课文）一屏放不下时，让当前句始终滚到眼前
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (phase !== "playing" || selKey == null) return;
+    const el = stageRef.current?.querySelector<HTMLElement>(".chant-line.is-current");
+    if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [line, phase, selKey]);
 
   // ———————————————————— 选诗页 ————————————————————
-  function renderRow(p: Poem) {
-    const rec = stars[String(p.id)] ?? {};
+  function renderRow(t: ChantText) {
+    const rec = stars[t.key] ?? {};
     const count = LEVELS.reduce((n, l) => n + (rec[l.level] ?? 0), 0);
     return (
-      <button type="button" key={p.id} className="chant-row" onClick={() => openPoem(p)}>
+      <button type="button" key={t.key} className="chant-row" onClick={() => openText(t.key)}>
         <span className="chant-row-name">
-          <b>{p.title}</b>
+          <b>{t.title}</b>
           <small>
-            {p.author}
-            {manifest?.poems[String(p.id)] ? " · 🔉 有范读" : ""}
+            {t.by}
+            {manifest?.poems[t.audioKey] ? " · 🔉 有范读" : ""}
           </small>
         </span>
         <span className="chant-dots" aria-label={`已得 ${count} 颗星`}>
@@ -439,10 +490,29 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
     );
   }
 
-  if (poemId == null || !poem) {
-    const planIdSet = new Set(PLAN_IDS);
-    const planCount = PLAN_IDS.filter((id) => byId.has(id)).length;
-    const others = poems.filter((p) => p.id != null && !planIdSet.has(p.id));
+  // 从背诵本点「喊麦」进来时，条目列表还在加载：先显示“正在打开”，不要闪一下选诗页
+  if (selKey != null && !item) {
+    return (
+      <section className="chant" aria-label="喊麦背诵">
+        <div className="chant-top">
+          <button type="button" className="chant-ghost" onClick={backToPick}>
+            ← 换一首
+          </button>
+        </div>
+        <p className="chant-tip">正在打开……</p>
+      </section>
+    );
+  }
+
+  if (selKey == null || !item) {
+    const planKeySet = new Set(PLAN_IDS.map((id) => `p${id}`));
+    const planPairs: { week: string; rows: ChantText[] }[] = PLAN_WEEKS.map(({ week, ids }) => ({
+      week,
+      rows: ids.map((id) => textByKey.get(`p${id}`)).filter((t): t is ChantText => !!t),
+    })).filter((w) => w.rows.length > 0);
+    const planCount = planPairs.reduce((n, w) => n + w.rows.length, 0);
+    const memRows = memItems.map((it) => textByKey.get(`m-${it.id}`)).filter((t): t is ChantText => !!t);
+    const others = texts.filter((t) => t.key.startsWith("p") && !planKeySet.has(t.key));
     return (
       <section className="chant" aria-label="喊麦背诵">
         <div className="chant-top">
@@ -454,22 +524,26 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
           <span className="chant-eyebrow">跟着鼓点大声读 · 把字挖掉喊出来</span>
           <h2>🥁 喊麦背诵</h2>
           <p>
-            先跟着鼓点把诗读顺，再一档一档把字挖掉，跟着拍子喊出来。星星只记在这台设备上，不改变背诵本的复习安排。
+            先跟着鼓点把内容读顺，再一档一档把字挖掉，跟着拍子喊出来。古诗、生词、成语、小古文和课文都能喊；星星只记在这台设备上，不改变背诵本的复习安排。
           </p>
         </div>
+        {memRows.length > 0 && (
+          <>
+            <h3 className="chant-h3">
+              背诵本里的内容 <small>{memRows.length} 条 · 新加的内容会自动出现在这里</small>
+            </h3>
+            <div className="chant-rows">{memRows.map(renderRow)}</div>
+          </>
+        )}
         <h3 className="chant-h3">
           背诵计划里的诗 <small>{planCount} 首</small>
         </h3>
-        {PLAN_WEEKS.map(({ week, ids }) => {
-          const items = ids.map((id) => byId.get(id)).filter((p): p is Poem => !!p);
-          if (!items.length) return null;
-          return (
-            <div className="chant-week" key={week}>
-              <span className="chant-week-label">{weekLabel(week)} 那周</span>
-              <div className="chant-rows">{items.map(renderRow)}</div>
-            </div>
-          );
-        })}
+        {planPairs.map(({ week, rows }) => (
+          <div className="chant-week" key={week}>
+            <span className="chant-week-label">{weekLabel(week)} 那周</span>
+            <div className="chant-rows">{rows.map(renderRow)}</div>
+          </div>
+        ))}
         {others.length > 0 && (
           <details className="chant-more">
             <summary>其他古诗（{others.length} 首）</summary>
@@ -481,7 +555,7 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
   }
 
   // ———————————————————— 喊麦页 ————————————————————
-  const record = stars[String(poem.id)] ?? {};
+  const record = stars[item.key] ?? {};
   const levelInfo = LEVELS.find((l) => l.level === level) ?? LEVELS[0];
   const nextLevel = LEVELS.find((l) => l.level === level + 1);
   const shownLine = Math.min(line + 1, lines.length);
@@ -493,8 +567,8 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
           ← 换一首
         </button>
         <div className="chant-top-title">
-          <h2>《{poem.title}》</h2>
-          <span>{poem.author}</span>
+          <h2>{item.key.startsWith("p") ? `《${item.title}》` : item.title}</h2>
+          <span>{item.by}</span>
         </div>
         <div className="chant-beats" aria-hidden="true">
           {[0, 1, 2, 3].map((i) => (
@@ -525,7 +599,7 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
       </div>
       <p className="chant-tip">{levelInfo.tip}</p>
 
-      <div className="chant-stage" aria-live="off">
+      <div className="chant-stage" aria-live="off" ref={stageRef}>
         {lines.map((ln, li) => {
           const isCur = li === line && phase !== "done";
           return (
@@ -636,7 +710,7 @@ export default function ChantGame({ poems, initialPoemId, onExit }: ChantGamePro
           type="button"
           aria-pressed={settings.speak}
           disabled={!audioPoem}
-          title={audioPoem ? "云健朗读：热身关跟着录音读，挖空关句末揭晓后读一遍" : "这首还没有范读录音"}
+          title={audioPoem ? "云健朗读：热身关跟着录音读，挖空关句末揭晓后读一遍" : "这条内容还没有范读录音，可以先用鼓点喊"}
           onClick={() => updateSettings({ speak: !settings.speak })}
         >
           🗣 范读：{!audioPoem ? "暂无录音" : settings.speak ? "开" : "关"}

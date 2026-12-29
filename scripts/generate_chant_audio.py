@@ -24,6 +24,8 @@ import edge_tts
 VOICE = "zh-CN-YunjianNeural"
 RATE = "-10%"
 API = "https://gushi-tutor-api.100170403natasha.workers.dev/api/poems"
+MEMORY_API = "https://gushi-tutor-api.100170403natasha.workers.dev/api/memory-items"
+KIND_LABEL = {"word": "生词", "idiom": "成语", "poem": "古诗", "prose": "小古文·课文"}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "public", "chant")
 MANIFEST = os.path.join(OUT_DIR, "manifest.json")
@@ -122,6 +124,7 @@ async def main():
     ap.add_argument("--ids", help="逗号分隔的诗 id")
     ap.add_argument("--all", action="store_true", help="诗库全部")
     ap.add_argument("--force", action="store_true", help="已生成过的也重新生成")
+    ap.add_argument("--items", action="store_true", help="背诵本里的条目（生词、成语、古诗、小古文/课文）")
     args = ap.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -198,7 +201,64 @@ async def main():
             print(f"  ! 失败：{e}", file=sys.stderr)
         await asyncio.sleep(0.4)
 
-    manifest["poems"] = dict(sorted(manifest["poems"].items(), key=lambda kv: int(kv[0])))
+    if args.items:
+        req2 = urllib.request.Request(MEMORY_API, headers={"User-Agent": "gushi-tutor-chant/1.0", "Accept": "application/json"})
+        with urllib.request.urlopen(req2, timeout=30) as r:
+            mem_items = json.load(r)
+        for it in mem_items:
+            key = f"item-{it['id']}"
+            raw_lines = [ln.strip() for ln in str(it.get("answer", "")).splitlines() if ln.strip()]
+            if not raw_lines:
+                continue
+            spoken = "，".join(raw_lines)
+            clauses = split_clauses(re.sub(r"\s+", "", spoken))
+            if not clauses:
+                continue
+            old_entry = manifest["poems"].get(key)
+            if (
+                not args.force
+                and not args.ids
+                and old_entry
+                and old_entry.get("exact")
+                and len(old_entry.get("lines", [])) == len(clauses)
+                and os.path.exists(os.path.join(OUT_DIR, f"{key}.mp3"))
+            ):
+                print(f"[{key}] {it.get('title')} 已有精确时间轴，跳过")
+                continue
+            print(f"[{key}] {it.get('title')} · {len(clauses)} 句")
+            try:
+                audio, words = b"", []
+                for attempt in range(4):
+                    try:
+                        audio, words = await synth(spoken)
+                        break
+                    except Exception as e:  # noqa: BLE001
+                        print(f"  第 {attempt + 1} 次失败：{e}", file=sys.stderr)
+                        await asyncio.sleep(1.5 * (attempt + 1))
+                if not audio:
+                    raise RuntimeError("多次重试仍失败")
+                lines, exact = line_timeline(clauses, words)
+                with open(os.path.join(OUT_DIR, f"{key}.mp3"), "wb") as f:
+                    f.write(audio)
+                manifest["poems"][key] = {
+                    "title": it.get("title", ""),
+                    "author": KIND_LABEL.get(it.get("kind", ""), it.get("kind", "")),
+                    "audio": f"/chant/{key}.mp3",
+                    "lines": lines,
+                    "exact": exact,
+                }
+                ok += 1
+                print(f"  -> {len(audio) // 1024} KB, {lines[-1]['end']:.1f}s, 时间轴{'精确' if exact else '估算'}")
+            except Exception as e:  # noqa: BLE001
+                fail += 1
+                print(f"  ! 失败：{e}", file=sys.stderr)
+            await asyncio.sleep(0.4)
+
+    def sort_key(kv):
+        k = kv[0]
+        return (1, 0, k) if k.startswith("item-") else (0, int(k), "")
+
+    manifest["poems"] = dict(sorted(manifest["poems"].items(), key=sort_key))
     with open(MANIFEST, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)
     print(f"完成：{ok} 首成功，{fail} 首失败；清单 {MANIFEST}（共 {len(manifest['poems'])} 首）")

@@ -86,7 +86,7 @@
   .memory-list article { align-items:stretch; flex-direction:column; gap:16px; padding:20px 0; }
   .memory-list h3 { font-size:19px; line-height:1.6; }
   .memory-list p { line-height:1.8; }
-  .memory-list .memory-actions { display:grid; grid-template-columns:auto minmax(0,1fr) auto; width:100%; gap:8px; }
+  .memory-list .memory-actions { display:grid; grid-template-columns:auto auto minmax(0,1fr) auto; width:100%; gap:8px; }
   .memory-editor, .memory-practice { padding:20px 14px; }
   .memory-editor h3, .memory-practice h3 { font-size:24px; line-height:1.5; }
   .memory-editor .memory-actions { display:grid; grid-template-columns:1fr 1fr; }
@@ -253,3 +253,7 @@
   .chant-bpm, .chant-note { grid-column:1 / -1; }
 }
 @media(prefers-reduced-motion:reduce) { .chant *, .chant *::before, .chant *::after { animation:none !important; transition:none !important; } }
+
+/* 背诵本条目上的「喊麦」小按钮 */
+.memory-list .memory-actions .chant-mini { background:#fff5e2; border:1px solid #f0c895; color:#8a4a12; font-weight:600; }
+.memory-list .memory-actions .chant-mini:hover { background:#ffe9c8; }

@@ -13,7 +13,7 @@ type Item = {
   due_at: number;
   last_review: number | null;
 };
-const kinds = { word: "生词", idiom: "成语", poem: "古诗", prose: "小古文" };
+const kinds = { word: "生词", idiom: "成语", poem: "古诗", prose: "小古文 / 课文" };
 const date = (n: number) =>
   new Date(n).toLocaleString("zh-CN", {
     month: "numeric",
@@ -21,7 +21,14 @@ const date = (n: number) =>
     hour: "2-digit",
     minute: "2-digit",
   });
-export default function MemoryBook({ poems, onChant }: { poems: Poem[]; onChant?: () => void }) {
+export default function MemoryBook({
+  poems,
+  onChant,
+}: {
+  poems: Poem[];
+  /** 打开喊麦页；传 "m-<条目id>" 直接喊这一条，不传就进选内容页 */
+  onChant?: (key?: string) => void;
+}) {
   const [items, setItems] = useState<Item[]>([]),
     [busy, setBusy] = useState(false),
     [loading, setLoading] = useState(true);
@@ -155,10 +162,10 @@ export default function MemoryBook({ poems, onChant }: { poems: Poem[]; onChant?
           <div>
             <strong>🥁 喊麦背诵</strong>
             <p>
-              跟着鼓点大声读，再把字挖掉喊出来 · 背诵计划里的 {PLAN_IDS.filter((id) => poems.some((p) => p.id === id)).length} 首先行。
+              跟着鼓点大声读，再把字挖掉喊出来 · 古诗、背诵本里的生词、成语、小古文和课文都能喊。
             </p>
           </div>
-          <button onClick={onChant}>去喊麦 →</button>
+          <button onClick={() => onChant()}>去喊麦 →</button>
         </div>
       )}
       <div className="memory-summary">
@@ -514,6 +521,15 @@ export default function MemoryBook({ poems, onChant }: { poems: Poem[]; onChant?
                     >
                       修改
                     </button>
+                    {onChant && (
+                      <button
+                        className="chant-mini"
+                        aria-label={`喊麦${item.title}`}
+                        onClick={() => onChant(`m-${item.id}`)}
+                      >
+                        🥁 喊麦
+                      </button>
+                    )}
                     <button
                       className="memory-primary"
                       onClick={() => start(item)}

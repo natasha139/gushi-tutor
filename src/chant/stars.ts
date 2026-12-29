@@ -32,10 +32,9 @@ export function saveStars(map: StarMap) {
   }
 }
 
-/** 记录成绩，只升不降。返回新的星表。 */
-export function recordStars(poemId: number, level: ChantLevel, stars: number): StarMap {
+/** 记录成绩，只升不降。返回新的星表。key 形如 "p48"（古诗库）或 "m-<条目id>"（背诵本） */
+export function recordStars(key: string, level: ChantLevel, stars: number): StarMap {
   const map = loadStars();
-  const key = String(poemId);
   const prev = map[key] ?? {};
   const old = prev[level] ?? 0;
   map[key] = { ...prev, [level]: Math.max(old, stars) };
@@ -43,8 +42,8 @@ export function recordStars(poemId: number, level: ChantLevel, stars: number): S
   return map;
 }
 
-export function totalStars(map: StarMap, poemId: number): number {
-  const rec = map[String(poemId)] ?? {};
+export function totalStars(map: StarMap, key: string): number {
+  const rec = map[key] ?? {};
   return Object.values(rec).reduce((a, b) => a + (b ?? 0), 0);
 }
 
