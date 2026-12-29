@@ -121,6 +121,7 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", help="逗号分隔的诗 id")
     ap.add_argument("--all", action="store_true", help="诗库全部")
+    ap.add_argument("--force", action="store_true", help="已生成过的也重新生成")
     args = ap.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -155,6 +156,17 @@ async def main():
         clauses = split_clauses(raw)
         if not clauses:
             print(f"跳过 {pid}：没有正文")
+            continue
+        old_entry = manifest["poems"].get(str(pid))
+        if (
+            not args.force
+            and not args.ids
+            and old_entry
+            and old_entry.get("exact")
+            and len(old_entry.get("lines", [])) == len(clauses)
+            and os.path.exists(os.path.join(OUT_DIR, f"{pid}.mp3"))
+        ):
+            print(f"[{pid}] {p['title']} 已有精确时间轴，跳过")
             continue
         print(f"[{pid}] {p['title']} · {p['author']} · {len(clauses)} 句")
         try:
