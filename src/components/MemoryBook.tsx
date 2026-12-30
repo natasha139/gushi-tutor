@@ -24,10 +24,13 @@ const date = (n: number) =>
 export default function MemoryBook({
   poems,
   onChant,
+  onKanji,
 }: {
   poems: Poem[];
   /** 打开喊麦页；传 "m-<条目id>" 直接喊这一条，不传就进选内容页 */
   onChant?: (key?: string) => void;
+  /** 打开「看图写话」栏目；传篇目 id 直接进那一篇 */
+  onKanji?: (id?: string) => void;
 }) {
   const [items, setItems] = useState<Item[]>([]),
     [busy, setBusy] = useState(false),
@@ -166,6 +169,17 @@ export default function MemoryBook({
             </p>
           </div>
           <button onClick={() => onChant()}>去喊麦 →</button>
+        </div>
+      )}
+      {onKanji && (
+        <div className="library-entry kanji-entry">
+          <div>
+            <strong>📝 看图写话 · 二上</strong>
+            <p>
+              二年级上册第七单元「看图写故事」4 篇：原图 + 写作要求 + 范文（带拼音和好词）→ 听云健范读、遮字背、跟鼓点喊出来。
+            </p>
+          </div>
+          <button onClick={() => onKanji()}>去看图写话 →</button>
         </div>
       )}
       <div className="memory-summary">

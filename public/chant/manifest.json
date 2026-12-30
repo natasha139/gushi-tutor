@@ -3585,6 +3585,146 @@
     }
    ],
    "exact": true
+  },
+  "kanji-2a-u7-1": {
+   "title": "虚惊一场",
+   "author": "看图写话 · 二上",
+   "audio": "/chant/kanji-2a-u7-1.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 5.967
+    },
+    {
+     "start": 5.967,
+     "end": 11.222
+    },
+    {
+     "start": 11.222,
+     "end": 16.0
+    },
+    {
+     "start": 16.0,
+     "end": 22.861
+    },
+    {
+     "start": 22.861,
+     "end": 27.861
+    },
+    {
+     "start": 27.861,
+     "end": 33.625
+    }
+   ],
+   "exact": true
+  },
+  "kanji-2a-u7-2": {
+   "title": "会眨眼的大花猫",
+   "author": "看图写话 · 二上",
+   "audio": "/chant/kanji-2a-u7-2.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 4.244
+    },
+    {
+     "start": 4.244,
+     "end": 8.417
+    },
+    {
+     "start": 8.417,
+     "end": 14.625
+    },
+    {
+     "start": 14.625,
+     "end": 19.792
+    },
+    {
+     "start": 19.792,
+     "end": 25.986
+    },
+    {
+     "start": 25.986,
+     "end": 32.458
+    },
+    {
+     "start": 32.458,
+     "end": 38.25
+    },
+    {
+     "start": 38.25,
+     "end": 45.306
+    }
+   ],
+   "exact": true
+  },
+  "kanji-2a-u7-3": {
+   "title": "电脑里的大花猫",
+   "author": "看图写话 · 二上",
+   "audio": "/chant/kanji-2a-u7-3.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 5.744
+    },
+    {
+     "start": 5.744,
+     "end": 13.889
+    },
+    {
+     "start": 13.889,
+     "end": 22.333
+    },
+    {
+     "start": 22.333,
+     "end": 27.444
+    },
+    {
+     "start": 27.444,
+     "end": 32.653
+    },
+    {
+     "start": 32.653,
+     "end": 39.569
+    }
+   ],
+   "exact": true
+  },
+  "kanji-2a-u7-4": {
+   "title": "可怕又好笑的夜晚",
+   "author": "看图写话 · 二上",
+   "audio": "/chant/kanji-2a-u7-4.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 4.717
+    },
+    {
+     "start": 4.717,
+     "end": 12.986
+    },
+    {
+     "start": 12.986,
+     "end": 21.931
+    },
+    {
+     "start": 21.931,
+     "end": 28.208
+    },
+    {
+     "start": 28.208,
+     "end": 34.111
+    },
+    {
+     "start": 34.111,
+     "end": 38.611
+    },
+    {
+     "start": 38.611,
+     "end": 43.375
+    }
+   ],
+   "exact": true
   }
  }
 }

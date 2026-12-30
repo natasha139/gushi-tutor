@@ -5,6 +5,7 @@
   uv run --with edge-tts python scripts/generate_chant_audio.py            # 只生成背诵计划的 20 首
   uv run --with edge-tts python scripts/generate_chant_audio.py --all      # 诗库全部
   uv run --with edge-tts python scripts/generate_chant_audio.py --ids 48,89
+  uv run --with edge-tts python scripts/generate_chant_audio.py --kanji    # 看图写话范文（读 src/kanji/kanji-data.json）
 
 产物：
   public/chant/<诗id>.mp3
@@ -125,6 +126,7 @@ async def main():
     ap.add_argument("--all", action="store_true", help="诗库全部")
     ap.add_argument("--force", action="store_true", help="已生成过的也重新生成")
     ap.add_argument("--items", action="store_true", help="背诵本里的条目（生词、成语、古诗、小古文/课文）")
+    ap.add_argument("--kanji", action="store_true", help="看图写话范文（src/kanji/kanji-data.json）")
     args = ap.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -254,9 +256,69 @@ async def main():
                 print(f"  ! 失败：{e}", file=sys.stderr)
             await asyncio.sleep(0.4)
 
+    if args.kanji:
+        data_path = os.path.join(ROOT, "src", "kanji", "kanji-data.json")
+        kdata = json.load(open(data_path, encoding="utf-8"))
+        for vol in kdata.get("volumes", []):
+            for unit in vol.get("units", []):
+                for a in unit.get("articles", []):
+                    key = f"kanji-{a['id']}"
+                    sentences = [
+                        "".join(r["t"] for r in s["runs"])
+                        for p in a["paragraphs"]
+                        for s in p["sentences"]
+                    ]
+                    if not sentences:
+                        continue
+                    old_entry = manifest["poems"].get(key)
+                    if (
+                        not args.force
+                        and old_entry
+                        and old_entry.get("exact")
+                        and len(old_entry.get("lines", [])) == len(sentences)
+                        and os.path.exists(os.path.join(OUT_DIR, f"{key}.mp3"))
+                    ):
+                        print(f"[{key}] {a['title']} 已有精确时间轴，跳过")
+                        continue
+                    print(f"[{key}] {a['title']} · {len(sentences)} 句")
+                    # 合成用带标点的原句；对齐词边界时只数汉字和字母数字，和 line_timeline 的口径一致
+                    spoken = "\n".join(sentences)
+                    timed = ["".join(ch for ch in s if is_word_char(ch)) for s in sentences]
+                    try:
+                        audio, words = b"", []
+                        for attempt in range(4):
+                            try:
+                                audio, words = await synth(spoken)
+                                break
+                            except Exception as e:  # noqa: BLE001
+                                print(f"  第 {attempt + 1} 次失败：{e}", file=sys.stderr)
+                                await asyncio.sleep(1.5 * (attempt + 1))
+                        if not audio:
+                            raise RuntimeError("多次重试仍失败")
+                        lines, exact = line_timeline(timed, words)
+                        with open(os.path.join(OUT_DIR, f"{key}.mp3"), "wb") as f:
+                            f.write(audio)
+                        manifest["poems"][key] = {
+                            "title": a["title"],
+                            "author": f"看图写话 · {vol['id']}",
+                            "audio": f"/chant/{key}.mp3",
+                            "lines": lines,
+                            "exact": exact,
+                        }
+                        ok += 1
+                        print(f"  -> {len(audio) // 1024} KB, {lines[-1]['end']:.1f}s, 时间轴{'精确' if exact else '估算'}")
+                    except Exception as e:  # noqa: BLE001
+                        fail += 1
+                        print(f"  ! 失败：{e}", file=sys.stderr)
+                    await asyncio.sleep(0.4)
+
     def sort_key(kv):
         k = kv[0]
-        return (1, 0, k) if k.startswith("item-") else (0, int(k), "")
+        if k.startswith("item-"):
+            return (1, 0, k)
+        if k.startswith("kanji-"):
+            return (1, 1, k)
+        return (0, int(k), "")
 
     manifest["poems"] = dict(sorted(manifest["poems"].items(), key=sort_key))
     with open(MANIFEST, "w", encoding="utf-8") as f:

@@ -11,6 +11,7 @@ import {
 } from "../chant/text";
 import { DrumBeat, ensureAudio, sfx } from "../chant/beat";
 import { API_BASE } from "../apiConfig";
+import { KANJI_FLAT, kanjiChantText } from "../kanji/kanji";
 import {
   ChantSettings,
   PLAN_IDS,
@@ -25,7 +26,7 @@ import {
 
 interface ChantGameProps {
   poems: Poem[];
-  /** 要直接打开的喊麦内容："p48"（古诗库）或 "m-<背诵本条目id>" */
+  /** 要直接打开的喊麦内容："p48"（古诗库）、"m-<背诵本条目id>" 或 "k-<看图写话id>" */
   initialKey?: string | null;
   onExit: () => void;
 }
@@ -34,7 +35,7 @@ type MemItem = { id: string; kind: string; title: string; answer: string };
 
 const KIND_LABEL: Record<string, string> = { word: "生词", idiom: "成语", poem: "古诗", prose: "小古文·课文" };
 
-/** 能拿来喊麦的一段内容：古诗库里的一首诗，或背诵本里的一条（生词、成语、古诗、小古文/课文） */
+/** 能拿来喊麦的一段内容：古诗库里的一首诗、背诵本里的一条，或看图写话里的一篇范文 */
 type ChantText = { key: string; title: string; by: string; text: string; audioKey: string };
 
 type Phase = "idle" | "playing" | "done";
@@ -106,6 +107,15 @@ export default function ChantGame({ poems, initialKey, onExit }: ChantGameProps)
         by: KIND_LABEL[it.kind] ?? it.kind,
         text: it.answer,
         audioKey: `item-${it.id}`,
+      });
+    });
+    KANJI_FLAT.forEach(({ a, vol, unitLabel }) => {
+      out.push({
+        key: `k-${a.id}`,
+        title: a.title,
+        by: `看图写话 · ${vol.id} ${unitLabel}`,
+        text: kanjiChantText(a),
+        audioKey: `kanji-${a.id}`,
       });
     });
     return out;
@@ -512,6 +522,7 @@ export default function ChantGame({ poems, initialKey, onExit }: ChantGameProps)
     })).filter((w) => w.rows.length > 0);
     const planCount = planPairs.reduce((n, w) => n + w.rows.length, 0);
     const memRows = memItems.map((it) => textByKey.get(`m-${it.id}`)).filter((t): t is ChantText => !!t);
+    const kanjiRows = KANJI_FLAT.map(({ a }) => textByKey.get(`k-${a.id}`)).filter((t): t is ChantText => !!t);
     const others = texts.filter((t) => t.key.startsWith("p") && !planKeySet.has(t.key));
     return (
       <section className="chant" aria-label="喊麦背诵">
@@ -524,7 +535,7 @@ export default function ChantGame({ poems, initialKey, onExit }: ChantGameProps)
           <span className="chant-eyebrow">跟着鼓点大声读 · 把字挖掉喊出来</span>
           <h2>🥁 喊麦背诵</h2>
           <p>
-            先跟着鼓点把内容读顺，再一档一档把字挖掉，跟着拍子喊出来。古诗、生词、成语、小古文和课文都能喊；星星只记在这台设备上，不改变背诵本的复习安排。
+            先跟着鼓点把内容读顺，再一档一档把字挖掉，跟着拍子喊出来。古诗、生词、成语、小古文、课文和看图写话范文都能喊；星星只记在这台设备上，不改变背诵本的复习安排。
           </p>
         </div>
         {memRows.length > 0 && (
@@ -533,6 +544,14 @@ export default function ChantGame({ poems, initialKey, onExit }: ChantGameProps)
               背诵本里的内容 <small>{memRows.length} 条 · 新加的内容会自动出现在这里</small>
             </h3>
             <div className="chant-rows">{memRows.map(renderRow)}</div>
+          </>
+        )}
+        {kanjiRows.length > 0 && (
+          <>
+            <h3 className="chant-h3">
+              看图写话 · 二上 <small>{kanjiRows.length} 篇 · 第七单元 看图写故事</small>
+            </h3>
+            <div className="chant-rows">{kanjiRows.map(renderRow)}</div>
           </>
         )}
         <h3 className="chant-h3">
