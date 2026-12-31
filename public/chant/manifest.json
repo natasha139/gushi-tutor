@@ -13789,6 +13789,94 @@
     }
    ],
    "exact": true
+  },
+  "wenyan-xhs-zi-20": {
+   "title": "静夜思",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-20.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.3
+    },
+    {
+     "start": 1.3,
+     "end": 2.828
+    },
+    {
+     "start": 2.828,
+     "end": 4.681
+    },
+    {
+     "start": 4.681,
+     "end": 6.222
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-zi-21": {
+   "title": "望岳",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-21.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.467
+    },
+    {
+     "start": 1.467,
+     "end": 3.431
+    },
+    {
+     "start": 3.431,
+     "end": 5.472
+    },
+    {
+     "start": 5.472,
+     "end": 7.111
+    },
+    {
+     "start": 7.111,
+     "end": 8.931
+    },
+    {
+     "start": 8.931,
+     "end": 10.639
+    },
+    {
+     "start": 10.639,
+     "end": 12.514
+    },
+    {
+     "start": 12.514,
+     "end": 14.111
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-zi-22": {
+   "title": "江南春绝句",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-22.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.758
+    },
+    {
+     "start": 1.758,
+     "end": 3.939
+    },
+    {
+     "start": 3.939,
+     "end": 6.111
+    },
+    {
+     "start": 6.111,
+     "end": 7.903
+    }
+   ],
+   "exact": true
   }
  }
 }
