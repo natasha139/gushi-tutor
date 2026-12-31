@@ -82,6 +82,12 @@ export function yuanPlain(text: string): string {
       i++;
       continue;
     }
+    if (ch === "〔") {
+      let j = i + 1;
+      while (j < cs.length && cs[j] !== "〕") j++;
+      i = j + 1;
+      continue;
+    }
     if (MARKS.includes(ch)) {
       i++;
       continue;
@@ -147,6 +153,18 @@ export function parseYuan(text: string): WyChar[] {
           break;
         }
       }
+      i = j + 1;
+      continue;
+    }
+    if (ch === "〔") {
+      let j = i + 1;
+      let tok = "〔";
+      while (j < cs.length && cs[j] !== "〕") {
+        tok += cs[j];
+        j++;
+      }
+      if (j < cs.length) tok += "〕";
+      out.push({ ch: tok, mark: true });
       i = j + 1;
       continue;
     }

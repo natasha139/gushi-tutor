@@ -339,6 +339,12 @@ async def main():
                 if ch == "/" or ch in MARKS:
                     i += 1
                     continue
+                if ch == "〔":
+                    j = i + 1
+                    while j < len(cs) and cs[j] != "〕":
+                        j += 1
+                    i = j + 1
+                    continue
                 out += ch
                 i += 1
             return out
