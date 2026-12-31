@@ -13877,6 +13877,142 @@
     }
    ],
    "exact": true
+  },
+  "wenyan-xhs-zi-23": {
+   "title": "苏幕遮·怀旧",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-23.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 0.744
+    },
+    {
+     "start": 0.744,
+     "end": 1.731
+    },
+    {
+     "start": 1.731,
+     "end": 2.869
+    },
+    {
+     "start": 2.869,
+     "end": 4.439
+    },
+    {
+     "start": 4.439,
+     "end": 6.833
+    },
+    {
+     "start": 6.833,
+     "end": 8.056
+    },
+    {
+     "start": 8.056,
+     "end": 9.528
+    },
+    {
+     "start": 9.528,
+     "end": 11.028
+    },
+    {
+     "start": 11.028,
+     "end": 12.0
+    },
+    {
+     "start": 12.0,
+     "end": 13.236
+    },
+    {
+     "start": 13.236,
+     "end": 14.722
+    },
+    {
+     "start": 14.722,
+     "end": 17.042
+    },
+    {
+     "start": 17.042,
+     "end": 18.667
+    },
+    {
+     "start": 18.667,
+     "end": 20.361
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-zi-24": {
+   "title": "浣溪沙",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-24.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.633
+    },
+    {
+     "start": 1.633,
+     "end": 3.467
+    },
+    {
+     "start": 3.467,
+     "end": 5.903
+    },
+    {
+     "start": 5.903,
+     "end": 8.0
+    },
+    {
+     "start": 8.0,
+     "end": 10.139
+    },
+    {
+     "start": 10.139,
+     "end": 12.722
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-zi-25": {
+   "title": "卜算子",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-25.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.244
+    },
+    {
+     "start": 1.244,
+     "end": 2.939
+    },
+    {
+     "start": 2.939,
+     "end": 5.153
+    },
+    {
+     "start": 5.153,
+     "end": 6.806
+    },
+    {
+     "start": 6.806,
+     "end": 8.736
+    },
+    {
+     "start": 8.736,
+     "end": 10.278
+    },
+    {
+     "start": 10.278,
+     "end": 12.556
+    },
+    {
+     "start": 12.556,
+     "end": 14.167
+    }
+   ],
+   "exact": true
   }
  }
 }
