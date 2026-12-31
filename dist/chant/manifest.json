@@ -14013,6 +14013,82 @@
     }
    ],
    "exact": true
+  },
+  "wenyan-xhs-zi-26": {
+   "title": "夏日绝句",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-26.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.3
+    },
+    {
+     "start": 1.3,
+     "end": 3.064
+    },
+    {
+     "start": 3.064,
+     "end": 4.889
+    },
+    {
+     "start": 4.889,
+     "end": 6.347
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-zi-27": {
+   "title": "观书有感",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-27.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.703
+    },
+    {
+     "start": 1.703,
+     "end": 3.911
+    },
+    {
+     "start": 3.911,
+     "end": 6.403
+    },
+    {
+     "start": 6.403,
+     "end": 8.764
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-zi-28": {
+   "title": "天净沙·秋思",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-28.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.467
+    },
+    {
+     "start": 1.467,
+     "end": 3.161
+    },
+    {
+     "start": 3.161,
+     "end": 4.897
+    },
+    {
+     "start": 4.897,
+     "end": 6.458
+    },
+    {
+     "start": 6.458,
+     "end": 8.319
+    }
+   ],
+   "exact": true
   }
  }
 }
