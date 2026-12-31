@@ -19,7 +19,7 @@ const MASK_OPTIONS: { level: MaskLevel; label: string }[] = [
   { level: 4, label: "遮一半" },
   { level: 5, label: "只留开头" },
 ];
-const CIRCLE = "①②③④⑤⑥⑦⑧⑨⑩";
+const CIRCLE = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
 
 type ManifestLine = { start: number; end: number };
 type ManifestEntry = { title: string; author: string; audio: string; lines: ManifestLine[]; exact: boolean };

@@ -36,6 +36,7 @@ PLAN_IDS = [89, 90, 120, 92, 93, 126, 94, 95, 96, 97, 99, 100, 48, 130, 101, 102
 
 SEP = set("，。！？；：、,.!?;:")
 CLOSERS = set("”’》）」』】]")
+OPENERS = set("“‘《（(「『【[")
 
 
 def is_word_char(ch: str) -> bool:
@@ -56,6 +57,11 @@ def split_clauses(raw: str) -> list[str]:
             buf += ch
             continue
         if ch in SEP or ch in CLOSERS:
+            if buf:
+                out.append(buf)
+                buf = ""
+            continue
+        if ch in OPENERS:
             if buf:
                 out.append(buf)
                 buf = ""
@@ -318,7 +324,7 @@ async def main():
         data_path = os.path.join(ROOT, "src", "wenyan", "wenyan-data.json")
         wdata = json.load(open(data_path, encoding="utf-8"))
         only = {x.strip() for x in (args.wy_ids or "").split(",") if x.strip()}
-        MARKS = "①②③④⑤⑥⑦⑧⑨⑩"
+        MARKS = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
 
         def plain(text: str) -> str:
             out, i, cs = "", 0, list(text)

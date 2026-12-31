@@ -48,7 +48,7 @@ export const WENYAN_FLAT: WenyanFlat[] = WENYAN_BOOKS.flatMap((book) =>
   book.lessons.map((lesson) => ({ book, lesson })),
 );
 
-const MARKS = "①②③④⑤⑥⑦⑧⑨⑩";
+export const MARKS = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
 const CN_NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 
 /** 第几课（中文数字，1→一） */
@@ -141,7 +141,12 @@ export function parseYuan(text: string): WyChar[] {
         py += cs[j];
         j++;
       }
-      if (out.length) out[out.length - 1].py = py;
+      for (let k = out.length - 1; k >= 0; k--) {
+        if (!out[k].mark && !out[k].slash) {
+          out[k].py = py;
+          break;
+        }
+      }
       i = j + 1;
       continue;
     }
