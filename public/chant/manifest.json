@@ -14578,6 +14578,318 @@
    ],
    "exact": true
   },
+  "wenyan-xhs-chou-25": {
+   "title": "青玉案·元夕",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-25.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.856
+    },
+    {
+     "start": 1.856,
+     "end": 2.911
+    },
+    {
+     "start": 2.911,
+     "end": 3.939
+    },
+    {
+     "start": 3.939,
+     "end": 6.111
+    },
+    {
+     "start": 6.111,
+     "end": 7.319
+    },
+    {
+     "start": 7.319,
+     "end": 8.569
+    },
+    {
+     "start": 8.569,
+     "end": 10.167
+    },
+    {
+     "start": 10.167,
+     "end": 12.333
+    },
+    {
+     "start": 12.333,
+     "end": 14.444
+    },
+    {
+     "start": 14.444,
+     "end": 16.764
+    },
+    {
+     "start": 16.764,
+     "end": 17.889
+    },
+    {
+     "start": 17.889,
+     "end": 19.028
+    },
+    {
+     "start": 19.028,
+     "end": 20.653
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-chou-26": {
+   "title": "游园不值",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-26.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.633
+    },
+    {
+     "start": 1.633,
+     "end": 3.675
+    },
+    {
+     "start": 3.675,
+     "end": 5.792
+    },
+    {
+     "start": 5.792,
+     "end": 7.972
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-chou-27": {
+   "title": "山坡羊·潼关怀古",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-27.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.189
+    },
+    {
+     "start": 1.189,
+     "end": 2.397
+    },
+    {
+     "start": 2.397,
+     "end": 4.425
+    },
+    {
+     "start": 4.425,
+     "end": 5.792
+    },
+    {
+     "start": 5.792,
+     "end": 6.875
+    },
+    {
+     "start": 6.875,
+     "end": 9.292
+    },
+    {
+     "start": 9.292,
+     "end": 11.417
+    },
+    {
+     "start": 11.417,
+     "end": 12.486
+    },
+    {
+     "start": 12.486,
+     "end": 13.611
+    },
+    {
+     "start": 13.611,
+     "end": 14.236
+    },
+    {
+     "start": 14.236,
+     "end": 15.389
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-chou-28": {
+   "title": "墨梅",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-28.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.619
+    },
+    {
+     "start": 1.619,
+     "end": 3.397
+    },
+    {
+     "start": 3.397,
+     "end": 5.528
+    },
+    {
+     "start": 5.528,
+     "end": 7.625
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-chou-29": {
+   "title": "精卫",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-29.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.383
+    },
+    {
+     "start": 1.383,
+     "end": 3.064
+    },
+    {
+     "start": 3.064,
+     "end": 5.056
+    },
+    {
+     "start": 5.056,
+     "end": 6.75
+    },
+    {
+     "start": 6.75,
+     "end": 8.569
+    },
+    {
+     "start": 8.569,
+     "end": 10.069
+    },
+    {
+     "start": 10.069,
+     "end": 11.903
+    },
+    {
+     "start": 11.903,
+     "end": 13.431
+    },
+    {
+     "start": 13.431,
+     "end": 15.028
+    },
+    {
+     "start": 15.028,
+     "end": 16.347
+    },
+    {
+     "start": 16.347,
+     "end": 18.319
+    },
+    {
+     "start": 18.319,
+     "end": 20.111
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-chou-30": {
+   "title": "满江红",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-30.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.175
+    },
+    {
+     "start": 1.175,
+     "end": 2.231
+    },
+    {
+     "start": 2.231,
+     "end": 3.55
+    },
+    {
+     "start": 3.55,
+     "end": 4.875
+    },
+    {
+     "start": 4.875,
+     "end": 6.278
+    },
+    {
+     "start": 6.278,
+     "end": 7.542
+    },
+    {
+     "start": 7.542,
+     "end": 9.958
+    },
+    {
+     "start": 9.958,
+     "end": 11.917
+    },
+    {
+     "start": 11.917,
+     "end": 13.347
+    },
+    {
+     "start": 13.347,
+     "end": 15.028
+    },
+    {
+     "start": 15.028,
+     "end": 16.194
+    },
+    {
+     "start": 16.194,
+     "end": 17.569
+    },
+    {
+     "start": 17.569,
+     "end": 18.472
+    },
+    {
+     "start": 18.472,
+     "end": 20.0
+    },
+    {
+     "start": 20.0,
+     "end": 20.903
+    },
+    {
+     "start": 20.903,
+     "end": 22.833
+    },
+    {
+     "start": 22.833,
+     "end": 24.222
+    },
+    {
+     "start": 24.222,
+     "end": 26.625
+    },
+    {
+     "start": 26.625,
+     "end": 29.167
+    },
+    {
+     "start": 29.167,
+     "end": 30.583
+    },
+    {
+     "start": 30.583,
+     "end": 32.153
+    },
+    {
+     "start": 32.153,
+     "end": 33.222
+    }
+   ],
+   "exact": true
+  },
   "wenyan-xhs-zi-01": {
    "title": "《论语》六章",
    "author": "文言文 · 海淀小红书 · 子集",
