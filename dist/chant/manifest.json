@@ -14089,6 +14089,82 @@
     }
    ],
    "exact": true
+  },
+  "wenyan-xhs-zi-29": {
+   "title": "石灰吟",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-29.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.661
+    },
+    {
+     "start": 1.661,
+     "end": 3.744
+    },
+    {
+     "start": 3.744,
+     "end": 5.986
+    },
+    {
+     "start": 5.986,
+     "end": 7.917
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-zi-30": {
+   "title": "明日歌",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-30.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.328
+    },
+    {
+     "start": 1.328,
+     "end": 2.939
+    },
+    {
+     "start": 2.939,
+     "end": 4.681
+    },
+    {
+     "start": 4.681,
+     "end": 6.389
+    },
+    {
+     "start": 6.389,
+     "end": 8.653
+    },
+    {
+     "start": 8.653,
+     "end": 10.514
+    },
+    {
+     "start": 10.514,
+     "end": 12.361
+    },
+    {
+     "start": 12.361,
+     "end": 13.778
+    },
+    {
+     "start": 13.778,
+     "end": 16.167
+    },
+    {
+     "start": 16.167,
+     "end": 17.917
+    },
+    {
+     "start": 17.917,
+     "end": 18.639
+    }
+   ],
+   "exact": true
   }
  }
 }
