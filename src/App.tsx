@@ -5,6 +5,7 @@ import MemoryBook from "./components/MemoryBook";
 import WeeklyPlan from "./components/WeeklyPlan";
 import ChantGame from "./components/ChantGame";
 import KanjiWriting from "./components/KanjiWriting";
+import WenyanStudy from "./components/WenyanStudy";
 import { BookOpen, Award, Search, HelpCircle, FileText, Sparkles } from "lucide-react";
 import { API_BASE } from "./apiConfig";
 
@@ -18,7 +19,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
 
   // Router view state: "list" | "add" | { name: "edit", id } | { name: "learn", id } | { name: "chant", id? }
-  const [view, setView] = useState<{ name: "list" | "add" | "edit" | "learn" | "chant" | "kanji"; id?: number | string }>({ name: "list" });
+  const [view, setView] = useState<{ name: "list" | "add" | "edit" | "learn" | "chant" | "kanji" | "wenyan"; id?: number | string }>({ name: "list" });
   
   // Search query filter
   const [searchQuery, setSearchQuery] = useState("");
@@ -221,11 +222,19 @@ export default function App() {
             onExit={() => setView({ name: "list" })}
           />
         )}
+        {view.name === "wenyan" && (
+          <WenyanStudy
+            initialId={typeof view.id === "string" ? view.id : null}
+            onChant={(key) => setView({ name: "chant", id: key })}
+            onExit={() => setView({ name: "list" })}
+          />
+        )}
         {view.name === "list" && (
           <MemoryBook
             poems={poems}
             onChant={(key) => setView({ name: "chant", id: key })}
             onKanji={(id) => setView({ name: "kanji", id })}
+            onWenyan={(id) => setView({ name: "wenyan", id })}
           />
         )}
         {loading ? (

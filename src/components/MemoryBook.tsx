@@ -25,12 +25,14 @@ export default function MemoryBook({
   poems,
   onChant,
   onKanji,
+  onWenyan,
 }: {
   poems: Poem[];
   /** 打开喊麦页；传 "m-<条目id>" 直接喊这一条，不传就进选内容页 */
   onChant?: (key?: string) => void;
   /** 打开「看图写话」栏目；传篇目 id 直接进那一篇 */
   onKanji?: (id?: string) => void;
+  onWenyan?: (id?: string) => void;
 }) {
   const [items, setItems] = useState<Item[]>([]),
     [busy, setBusy] = useState(false),
@@ -180,6 +182,17 @@ export default function MemoryBook({
             </p>
           </div>
           <button onClick={() => onKanji()}>去看图写话 →</button>
+        </div>
+      )}
+      {onWenyan && (
+        <div className="library-entry wenyan-entry">
+          <div>
+            <strong>📜 小古文 · 文言文</strong>
+            <p>
+              小古文 100 课（上册 1–10 课）+ 海淀小红书《中华古诗文读本》子集：照原书搬原文（断句、注释序号、行内拼音）、注释、译文、原书页图、拓展小知识 → 听云健范读、点句听、遮字背、跟鼓点喊出来。
+            </p>
+          </div>
+          <button onClick={() => onWenyan()}>去读小古文 →</button>
         </div>
       )}
       <div className="memory-summary">

@@ -127,6 +127,8 @@ async def main():
     ap.add_argument("--force", action="store_true", help="已生成过的也重新生成")
     ap.add_argument("--items", action="store_true", help="背诵本里的条目（生词、成语、古诗、小古文/课文）")
     ap.add_argument("--kanji", action="store_true", help="看图写话范文（src/kanji/kanji-data.json）")
+    ap.add_argument("--wenyan", action="store_true", help="小古文 / 文言文（src/wenyan/wenyan-data.json）")
+    ap.add_argument("--wy-ids", help="逗号分隔的小古文 id（如 xgw-s-01,xhs-zi-01）")
     args = ap.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -312,12 +314,85 @@ async def main():
                         print(f"  ! 失败：{e}", file=sys.stderr)
                     await asyncio.sleep(0.4)
 
+    if args.wenyan:
+        data_path = os.path.join(ROOT, "src", "wenyan", "wenyan-data.json")
+        wdata = json.load(open(data_path, encoding="utf-8"))
+        only = {x.strip() for x in (args.wy_ids or "").split(",") if x.strip()}
+        MARKS = "①②③④⑤⑥⑦⑧⑨⑩"
+
+        def plain(text: str) -> str:
+            out, i, cs = "", 0, list(text)
+            while i < len(cs):
+                ch = cs[i]
+                if ch == "{":
+                    j = i + 1
+                    while j < len(cs) and cs[j] != "}":
+                        j += 1
+                    i = j + 1
+                    continue
+                if ch == "/" or ch in MARKS:
+                    i += 1
+                    continue
+                out += ch
+                i += 1
+            return out
+
+        for book in wdata.get("books", []):
+            for l in book.get("lessons", []):
+                if only and l["id"] not in only:
+                    continue
+                key = f"wenyan-{l['id']}"
+                spoken = "\n".join(plain(y["text"]) for y in l["yuan"])
+                clauses = split_clauses(spoken)
+                if not clauses:
+                    continue
+                old_entry = manifest["poems"].get(key)
+                if (
+                    not args.force
+                    and old_entry
+                    and old_entry.get("exact")
+                    and len(old_entry.get("lines", [])) == len(clauses)
+                    and os.path.exists(os.path.join(OUT_DIR, f"{key}.mp3"))
+                ):
+                    print(f"[{key}] {l['title']} 已有精确时间轴，跳过")
+                    continue
+                print(f"[{key}] {l['title']} · {len(clauses)} 小句")
+                try:
+                    audio, words = b"", []
+                    for attempt in range(4):
+                        try:
+                            audio, words = await synth(spoken)
+                            break
+                        except Exception as e:  # noqa: BLE001
+                            print(f"  第 {attempt + 1} 次失败：{e}", file=sys.stderr)
+                            await asyncio.sleep(1.5 * (attempt + 1))
+                    if not audio:
+                        raise RuntimeError("多次重试仍失败")
+                    lines, exact = line_timeline(clauses, words)
+                    with open(os.path.join(OUT_DIR, f"{key}.mp3"), "wb") as f:
+                        f.write(audio)
+                    manifest["poems"][key] = {
+                        "title": l["title"],
+                        "author": f"文言文 · {book['badge']}",
+                        "audio": f"/chant/{key}.mp3",
+                        "lines": lines,
+                        "exact": exact,
+                    }
+                    ok += 1
+                    print(f"  -> {len(audio) // 1024} KB, {lines[-1]['end']:.1f}s, 时间轴{'精确' if exact else '估算'}")
+                except Exception as e:  # noqa: BLE001
+                    fail += 1
+                    print(f"  ! 失败：{e}", file=sys.stderr)
+                await asyncio.sleep(0.4)
+
     def sort_key(kv):
         k = kv[0]
         if k.startswith("item-"):
             return (1, 0, k)
         if k.startswith("kanji-"):
             return (1, 1, k)
+        if k.startswith("wenyan-"):
+            return (1, 2, k)
         return (0, int(k), "")
 
     manifest["poems"] = dict(sorted(manifest["poems"].items(), key=sort_key))

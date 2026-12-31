@@ -12,6 +12,7 @@ import {
 import { DrumBeat, ensureAudio, sfx } from "../chant/beat";
 import { API_BASE } from "../apiConfig";
 import { KANJI_FLAT, kanjiChantText } from "../kanji/kanji";
+import { WENYAN_BOOKS, lessonPlainText } from "../wenyan/wenyan";
 import {
   ChantSettings,
   PLAN_IDS,
@@ -116,6 +117,17 @@ export default function ChantGame({ poems, initialKey, onExit }: ChantGameProps)
         by: `看图写话 · ${vol.id} ${unitLabel}`,
         text: kanjiChantText(a),
         audioKey: `kanji-${a.id}`,
+      });
+    });
+    WENYAN_BOOKS.forEach((book) => {
+      book.lessons.forEach((l) => {
+        out.push({
+          key: `w-${l.id}`,
+          title: l.title,
+          by: `${book.badge} · 第${l.no}${book.id.startsWith("xhs") ? "篇" : "课"}`,
+          text: lessonPlainText(l),
+          audioKey: `wenyan-${l.id}`,
+        });
       });
     });
     return out;
@@ -523,6 +535,10 @@ export default function ChantGame({ poems, initialKey, onExit }: ChantGameProps)
     const planCount = planPairs.reduce((n, w) => n + w.rows.length, 0);
     const memRows = memItems.map((it) => textByKey.get(`m-${it.id}`)).filter((t): t is ChantText => !!t);
     const kanjiRows = KANJI_FLAT.map(({ a }) => textByKey.get(`k-${a.id}`)).filter((t): t is ChantText => !!t);
+    const yuanRows = WENYAN_BOOKS.map((book) => ({
+      book,
+      rows: book.lessons.map((l) => textByKey.get(`w-${l.id}`)).filter((t): t is ChantText => !!t),
+    })).filter((g) => g.rows.length > 0);
     const others = texts.filter((t) => t.key.startsWith("p") && !planKeySet.has(t.key));
     return (
       <section className="chant" aria-label="喊麦背诵">
@@ -554,6 +570,14 @@ export default function ChantGame({ poems, initialKey, onExit }: ChantGameProps)
             <div className="chant-rows">{kanjiRows.map(renderRow)}</div>
           </>
         )}
+        {yuanRows.map(({ book, rows }) => (
+          <React.Fragment key={book.id}>
+            <h3 className="chant-h3">
+              文言文 · {book.name}（{book.vol}） <small>{rows.length} 篇 · {book.tag}</small>
+            </h3>
+            <div className="chant-rows">{rows.map(renderRow)}</div>
+          </React.Fragment>
+        ))}
         <h3 className="chant-h3">
           背诵计划里的诗 <small>{planCount} 首</small>
         </h3>

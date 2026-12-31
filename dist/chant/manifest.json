@@ -3725,6 +3725,522 @@
     }
    ],
    "exact": true
+  },
+  "wenyan-xgw-s-01": {
+   "title": "放风筝",
+   "author": "文言文 · 小古文100课 · 上册",
+   "audio": "/chant/wenyan-xgw-s-01.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 0.869
+    },
+    {
+     "start": 0.869,
+     "end": 1.994
+    },
+    {
+     "start": 1.994,
+     "end": 3.417
+    },
+    {
+     "start": 3.417,
+     "end": 4.389
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xgw-s-02": {
+   "title": "乡村",
+   "author": "文言文 · 小古文100课 · 上册",
+   "audio": "/chant/wenyan-xgw-s-02.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.092
+    },
+    {
+     "start": 1.092,
+     "end": 2.231
+    },
+    {
+     "start": 2.231,
+     "end": 3.633
+    },
+    {
+     "start": 3.633,
+     "end": 5.653
+    },
+    {
+     "start": 5.653,
+     "end": 6.819
+    },
+    {
+     "start": 6.819,
+     "end": 7.931
+    },
+    {
+     "start": 7.931,
+     "end": 9.125
+    },
+    {
+     "start": 9.125,
+     "end": 10.333
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xgw-s-03": {
+   "title": "芦花",
+   "author": "文言文 · 小古文100课 · 上册",
+   "audio": "/chant/wenyan-xgw-s-03.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.286
+    },
+    {
+     "start": 1.286,
+     "end": 2.847
+    },
+    {
+     "start": 2.847,
+     "end": 4.167
+    },
+    {
+     "start": 4.167,
+     "end": 5.403
+    },
+    {
+     "start": 5.403,
+     "end": 6.931
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xgw-s-04": {
+   "title": "荷",
+   "author": "文言文 · 小古文100课 · 上册",
+   "audio": "/chant/wenyan-xgw-s-04.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.147
+    },
+    {
+     "start": 1.147,
+     "end": 2.508
+    },
+    {
+     "start": 2.508,
+     "end": 3.981
+    },
+    {
+     "start": 3.981,
+     "end": 5.611
+    },
+    {
+     "start": 5.611,
+     "end": 7.278
+    },
+    {
+     "start": 7.278,
+     "end": 8.944
+    },
+    {
+     "start": 8.944,
+     "end": 10.222
+    },
+    {
+     "start": 10.222,
+     "end": 11.486
+    },
+    {
+     "start": 11.486,
+     "end": 12.611
+    },
+    {
+     "start": 12.611,
+     "end": 13.986
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xgw-s-05": {
+   "title": "菊",
+   "author": "文言文 · 小古文100课 · 上册",
+   "audio": "/chant/wenyan-xgw-s-05.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.119
+    },
+    {
+     "start": 1.119,
+     "end": 2.397
+    },
+    {
+     "start": 2.397,
+     "end": 4.194
+    },
+    {
+     "start": 4.194,
+     "end": 4.944
+    },
+    {
+     "start": 4.944,
+     "end": 6.639
+    },
+    {
+     "start": 6.639,
+     "end": 7.458
+    },
+    {
+     "start": 7.458,
+     "end": 8.264
+    },
+    {
+     "start": 8.264,
+     "end": 9.181
+    },
+    {
+     "start": 9.181,
+     "end": 10.833
+    },
+    {
+     "start": 10.833,
+     "end": 12.194
+    },
+    {
+     "start": 12.194,
+     "end": 13.375
+    },
+    {
+     "start": 13.375,
+     "end": 14.611
+    },
+    {
+     "start": 14.611,
+     "end": 15.861
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xgw-s-06": {
+   "title": "雨",
+   "author": "文言文 · 小古文100课 · 上册",
+   "audio": "/chant/wenyan-xgw-s-06.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.106
+    },
+    {
+     "start": 1.106,
+     "end": 2.578
+    },
+    {
+     "start": 2.578,
+     "end": 4.133
+    },
+    {
+     "start": 4.133,
+     "end": 5.764
+    },
+    {
+     "start": 5.764,
+     "end": 7.125
+    },
+    {
+     "start": 7.125,
+     "end": 8.389
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xgw-s-07": {
+   "title": "雪",
+   "author": "文言文 · 小古文100课 · 上册",
+   "audio": "/chant/wenyan-xgw-s-07.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.05
+    },
+    {
+     "start": 1.05,
+     "end": 2.3
+    },
+    {
+     "start": 2.3,
+     "end": 3.55
+    },
+    {
+     "start": 3.55,
+     "end": 4.661
+    },
+    {
+     "start": 4.661,
+     "end": 6.647
+    },
+    {
+     "start": 6.647,
+     "end": 7.883
+    },
+    {
+     "start": 7.883,
+     "end": 9.097
+    },
+    {
+     "start": 9.097,
+     "end": 10.278
+    },
+    {
+     "start": 10.278,
+     "end": 11.431
+    },
+    {
+     "start": 11.431,
+     "end": 12.694
+    },
+    {
+     "start": 12.694,
+     "end": 13.958
+    },
+    {
+     "start": 13.958,
+     "end": 15.111
+    },
+    {
+     "start": 15.111,
+     "end": 16.306
+    },
+    {
+     "start": 16.306,
+     "end": 17.708
+    },
+    {
+     "start": 17.708,
+     "end": 19.069
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xgw-s-08": {
+   "title": "日月星",
+   "author": "文言文 · 小古文100课 · 上册",
+   "audio": "/chant/wenyan-xgw-s-08.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.022
+    },
+    {
+     "start": 1.022,
+     "end": 2.272
+    },
+    {
+     "start": 2.272,
+     "end": 3.758
+    },
+    {
+     "start": 3.758,
+     "end": 5.306
+    },
+    {
+     "start": 5.306,
+     "end": 6.306
+    },
+    {
+     "start": 6.306,
+     "end": 7.375
+    },
+    {
+     "start": 7.375,
+     "end": 8.778
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xgw-s-09": {
+   "title": "日时",
+   "author": "文言文 · 小古文100课 · 上册",
+   "audio": "/chant/wenyan-xgw-s-09.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 0.828
+    },
+    {
+     "start": 0.828,
+     "end": 2.411
+    },
+    {
+     "start": 2.411,
+     "end": 4.056
+    },
+    {
+     "start": 4.056,
+     "end": 5.25
+    },
+    {
+     "start": 5.25,
+     "end": 6.514
+    },
+    {
+     "start": 6.514,
+     "end": 7.444
+    },
+    {
+     "start": 7.444,
+     "end": 9.597
+    },
+    {
+     "start": 9.597,
+     "end": 11.292
+    },
+    {
+     "start": 11.292,
+     "end": 13.0
+    },
+    {
+     "start": 13.0,
+     "end": 14.375
+    },
+    {
+     "start": 14.375,
+     "end": 16.139
+    },
+    {
+     "start": 16.139,
+     "end": 17.444
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xgw-s-10": {
+   "title": "猫捕鱼",
+   "author": "文言文 · 小古文100课 · 上册",
+   "audio": "/chant/wenyan-xgw-s-10.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.272
+    },
+    {
+     "start": 1.272,
+     "end": 2.536
+    },
+    {
+     "start": 2.536,
+     "end": 3.647
+    },
+    {
+     "start": 3.647,
+     "end": 5.092
+    },
+    {
+     "start": 5.092,
+     "end": 5.981
+    },
+    {
+     "start": 5.981,
+     "end": 7.314
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-zi-01": {
+   "title": "《论语》六章",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-01.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 0.494
+    },
+    {
+     "start": 0.494,
+     "end": 2.494
+    },
+    {
+     "start": 2.494,
+     "end": 4.342
+    },
+    {
+     "start": 4.342,
+     "end": 5.403
+    },
+    {
+     "start": 5.403,
+     "end": 6.972
+    },
+    {
+     "start": 6.972,
+     "end": 8.333
+    },
+    {
+     "start": 8.333,
+     "end": 9.431
+    },
+    {
+     "start": 9.431,
+     "end": 11.25
+    },
+    {
+     "start": 11.25,
+     "end": 12.653
+    },
+    {
+     "start": 12.653,
+     "end": 14.375
+    },
+    {
+     "start": 14.375,
+     "end": 15.389
+    },
+    {
+     "start": 15.389,
+     "end": 16.403
+    },
+    {
+     "start": 16.403,
+     "end": 17.222
+    },
+    {
+     "start": 17.222,
+     "end": 18.194
+    },
+    {
+     "start": 18.194,
+     "end": 19.028
+    },
+    {
+     "start": 19.028,
+     "end": 20.069
+    },
+    {
+     "start": 20.069,
+     "end": 21.069
+    },
+    {
+     "start": 21.069,
+     "end": 21.958
+    },
+    {
+     "start": 21.958,
+     "end": 23.792
+    },
+    {
+     "start": 23.792,
+     "end": 25.653
+    },
+    {
+     "start": 25.653,
+     "end": 27.319
+    }
+   ],
+   "exact": true
   }
  }
 }
