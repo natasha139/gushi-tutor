@@ -14350,6 +14350,234 @@
    ],
    "exact": true
   },
+  "wenyan-xhs-chou-19": {
+   "title": "拟行路难",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-19.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.05
+    },
+    {
+     "start": 1.05,
+     "end": 3.119
+    },
+    {
+     "start": 3.119,
+     "end": 5.417
+    },
+    {
+     "start": 5.417,
+     "end": 7.542
+    },
+    {
+     "start": 7.542,
+     "end": 9.431
+    },
+    {
+     "start": 9.431,
+     "end": 11.111
+    },
+    {
+     "start": 11.111,
+     "end": 13.0
+    },
+    {
+     "start": 13.0,
+     "end": 14.472
+    },
+    {
+     "start": 14.472,
+     "end": 16.278
+    },
+    {
+     "start": 16.278,
+     "end": 17.75
+    },
+    {
+     "start": 17.75,
+     "end": 20.194
+    },
+    {
+     "start": 20.194,
+     "end": 22.069
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-chou-20": {
+   "title": "过故人庄",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-20.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.328
+    },
+    {
+     "start": 1.328,
+     "end": 2.967
+    },
+    {
+     "start": 2.967,
+     "end": 4.75
+    },
+    {
+     "start": 4.75,
+     "end": 6.375
+    },
+    {
+     "start": 6.375,
+     "end": 8.264
+    },
+    {
+     "start": 8.264,
+     "end": 9.736
+    },
+    {
+     "start": 9.736,
+     "end": 11.514
+    },
+    {
+     "start": 11.514,
+     "end": 13.292
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-chou-21": {
+   "title": "出塞",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-21.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.8
+    },
+    {
+     "start": 1.8,
+     "end": 3.967
+    },
+    {
+     "start": 3.967,
+     "end": 6.097
+    },
+    {
+     "start": 6.097,
+     "end": 8.097
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-chou-22": {
+   "title": "春夜喜雨",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-22.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.203
+    },
+    {
+     "start": 1.203,
+     "end": 2.786
+    },
+    {
+     "start": 2.786,
+     "end": 4.667
+    },
+    {
+     "start": 4.667,
+     "end": 6.278
+    },
+    {
+     "start": 6.278,
+     "end": 8.056
+    },
+    {
+     "start": 8.056,
+     "end": 9.764
+    },
+    {
+     "start": 9.764,
+     "end": 11.681
+    },
+    {
+     "start": 11.681,
+     "end": 13.556
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-chou-23": {
+   "title": "梦江南",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-23.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 0.744
+    },
+    {
+     "start": 0.744,
+     "end": 2.189
+    },
+    {
+     "start": 2.189,
+     "end": 4.25
+    },
+    {
+     "start": 4.25,
+     "end": 6.014
+    },
+    {
+     "start": 6.014,
+     "end": 7.653
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-chou-24": {
+   "title": "虞美人",
+   "author": "文言文 · 海淀小红书 · 丑集",
+   "audio": "/chant/wenyan-xhs-chou-24.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.731
+    },
+    {
+     "start": 1.731,
+     "end": 3.189
+    },
+    {
+     "start": 3.189,
+     "end": 5.472
+    },
+    {
+     "start": 5.472,
+     "end": 7.889
+    },
+    {
+     "start": 7.889,
+     "end": 9.944
+    },
+    {
+     "start": 9.944,
+     "end": 11.306
+    },
+    {
+     "start": 11.306,
+     "end": 13.569
+    },
+    {
+     "start": 13.569,
+     "end": 16.708
+    }
+   ],
+   "exact": true
+  },
   "wenyan-xhs-zi-01": {
    "title": "《论语》六章",
    "author": "文言文 · 海淀小红书 · 子集",
