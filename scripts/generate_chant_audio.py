@@ -324,7 +324,7 @@ async def main():
         data_path = os.path.join(ROOT, "src", "wenyan", "wenyan-data.json")
         wdata = json.load(open(data_path, encoding="utf-8"))
         only = {x.strip() for x in (args.wy_ids or "").split(",") if x.strip()}
-        MARKS = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
+        MARKS = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟㊱㊲㊳㊴㊵㊶㊷㊸㊹㊺㊻㊼㊽㊾㊿"
 
         def plain(text: str) -> str:
             out, i, cs = "", 0, list(text)

@@ -48,7 +48,7 @@ export const WENYAN_FLAT: WenyanFlat[] = WENYAN_BOOKS.flatMap((book) =>
   book.lessons.map((lesson) => ({ book, lesson })),
 );
 
-export const MARKS = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
+export const MARKS = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟㊱㊲㊳㊴㊵㊶㊷㊸㊹㊺㊻㊼㊽㊾㊿";
 const CN_NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 
 /** 第几课（中文数字，1→一） */
