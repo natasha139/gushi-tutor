@@ -13717,6 +13717,78 @@
     }
    ],
    "exact": true
+  },
+  "wenyan-xhs-zi-17": {
+   "title": "子夜四时歌·春歌",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-17.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.55
+    },
+    {
+     "start": 1.55,
+     "end": 3.078
+    },
+    {
+     "start": 3.078,
+     "end": 4.972
+    },
+    {
+     "start": 4.972,
+     "end": 6.528
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-zi-18": {
+   "title": "春晓",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-18.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.342
+    },
+    {
+     "start": 1.342,
+     "end": 3.022
+    },
+    {
+     "start": 3.022,
+     "end": 4.736
+    },
+    {
+     "start": 4.736,
+     "end": 6.208
+    }
+   ],
+   "exact": true
+  },
+  "wenyan-xhs-zi-19": {
+   "title": "九月九日忆山东兄弟",
+   "author": "文言文 · 海淀小红书 · 子集",
+   "audio": "/chant/wenyan-xhs-zi-19.mp3",
+   "lines": [
+    {
+     "start": 0.106,
+     "end": 1.536
+    },
+    {
+     "start": 1.536,
+     "end": 3.619
+    },
+    {
+     "start": 3.619,
+     "end": 5.75
+    },
+    {
+     "start": 5.75,
+     "end": 7.486
+    }
+   ],
+   "exact": true
   }
  }
 }
